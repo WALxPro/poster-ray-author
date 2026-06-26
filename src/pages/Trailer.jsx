@@ -6,6 +6,7 @@ import book1 from "../assests/book1.jpg";
 import book2 from "../assests/book2.jpg";
 import book3 from "../assests/book3.jpg";
 import book4 from "../assests/book4.jpg";
+import trailer3 from "../assests/trailer3.mp4"
 export default function Trailer() {
   return (
     <>
@@ -24,7 +25,7 @@ export default function Trailer() {
 
 import { useState } from "react";
 
-function VideoCard({ title, description, image, videoId }) {
+function VideoCard({ title, description, image, video }) {
   const [play, setPlay] = useState(false);
 
   return (
@@ -56,14 +57,21 @@ function VideoCard({ title, description, image, videoId }) {
           </>
         ) : (
           /* YouTube IFRAME (INLINE PLAY) */
-          <iframe
-            className="w-full h-full"
-            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
-            title={title}
-            frameBorder="0"
-            allow="autoplay; encrypted-media"
-            allowFullScreen
-          />
+          // <iframe
+          //   className="w-full h-full"
+          //   src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
+          //   title={title}
+          //   frameBorder="0"
+          //   allow="autoplay; encrypted-media"
+          //   allowFullScreen
+          // />
+          <video
+  className="w-full h-full object-cover"
+  controls
+  autoPlay
+>
+  <source src={video} type="video/mp4" />
+</video>
         )}
       </div>
 
@@ -106,7 +114,8 @@ function TrailerGrid() {
             title="The Ugly Little Fish"
             description="Join our lovable little fish on a heartwarming journey of self-discovery, as he learns that being different is what makes him truly special. A gentle, beautifully illustrated story that teaches children the importance of self-acceptance and inner beauty."
             image={book3}
-            videoId="vZ76SQn3ghw"
+              video={trailer3}
+
           />
         </Reveal>
         <Reveal>
