@@ -150,7 +150,7 @@ export default function Home() {
                 href="https://www.amazon.com/stores/Raymond-E.-Allen-Sr./author/B0828DVDZM"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E9C76A] to-[#B8860B] text-black px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] hover:shadow-[0_0_22px_-2px_rgba(212,175,55,0.6)] transition"
               >
-                BUY PAPERBACK
+                BUY on Amazon
               </a>
 
               {/* <NavLink
