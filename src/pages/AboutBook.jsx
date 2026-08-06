@@ -12,6 +12,10 @@ function scrollToAnchor(id) {
 }
 
 function BookSection({ book, reverse }) {
+  const handleWebsiteBuy = (book) => {
+    // Yahan Stripe checkout ka code aayega
+    console.log("Buy:", book);
+  };
   return (
     <section
       id={book.anchor}
@@ -42,7 +46,7 @@ function BookSection({ book, reverse }) {
 
           <div className="flex flex-wrap gap-4 mt-8">
             <NavLink
-              to={`/about-book`}
+              to={`/book/${book.id}`}
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E9C76A] to-[#B8860B] text-black px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] hover:shadow-[0_0_22px_-2px_rgba(212,175,55,0.6)] transition"
             >
               View Full Details <ArrowRight size={16} />
@@ -60,7 +64,11 @@ function BookSection({ book, reverse }) {
             <div className="text-[0.75rem] tracking-[0.18em] uppercase text-[#a89c89] mb-3">
               Buy Now
             </div>
-            <BuyButtons />
+            <BuyButtons
+              amazonUrl={book.amazonUrl}
+              onWebsiteBuy={handleWebsiteBuy}
+            />
+            
           </div>
         </Reveal>
       </div>
@@ -90,12 +98,10 @@ export default function AboutBook() {
             and storytelling.
           </p>
         </div>
-
-        
       </section>
       <div className="relative z-10 mt-12 w-full py-24 bg-gradient-to-b from-[#0D0D0D] via-[#1a0408]/60 to-[#0D0D0D] ">
-          <BookCarousel books={BOOKS} onSelect={scrollToAnchor} />
-        </div>
+        <BookCarousel books={BOOKS} onSelect={scrollToAnchor} />
+      </div>
       {BOOKS.map((book, i) => (
         <BookSection key={book.id} book={book} reverse={i % 2 === 1} />
       ))}

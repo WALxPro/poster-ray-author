@@ -153,12 +153,12 @@ export default function Home() {
                 BUY PAPERBACK
               </a>
 
-              <NavLink
+              {/* <NavLink
                 to="/about-book"
                 className="inline-flex items-center gap-2 rounded-full border border-gold text-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-gold/10 transition"
               >
                 BUY ON WEBSITE
-              </NavLink>
+              </NavLink> */}
             </div>
           </Reveal>
         </div>
